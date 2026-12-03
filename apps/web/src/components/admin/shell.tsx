@@ -123,7 +123,7 @@ export function AdminShell({
             >
               <Menu size={18} aria-hidden="true" />
             </button>
-            <b>
+            <b className="hide-m">
               {NAV.find((n) => n.href !== "/admin" && path.startsWith(n.href))
                 ?.label ?? "Overview"}
             </b>

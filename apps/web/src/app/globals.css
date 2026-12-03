@@ -465,6 +465,73 @@ th button {
   cursor: pointer;
   font-weight: 600;
 }
+/* Phones: wide tables become one card per row, each cell labelled. */
+@media (max-width: 640px) {
+  .tbl.stack {
+    overflow: visible;
+    border: 0;
+    background: none;
+  }
+  .tbl.stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .tbl.stack table,
+  .tbl.stack tbody,
+  .tbl.stack tr {
+    display: block;
+  }
+  .tbl.stack tr {
+    margin-bottom: 10px;
+    padding: 4px 0;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surf);
+  }
+  .tbl.stack tr:last-child {
+    margin-bottom: 0;
+  }
+  .tbl.stack td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-width: 0;
+    padding: 6px 14px;
+    border: 0;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+  .tbl.stack td::before {
+    content: attr(data-label);
+    flex: none;
+    max-width: 45%;
+    color: var(--mut);
+    font-size: 12.5px;
+    font-weight: 600;
+    text-align: left;
+  }
+  .tbl.stack td:first-child {
+    display: block;
+    margin-bottom: 4px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+  }
+  .tbl.stack td:first-child::before,
+  .tbl.stack td[data-label=""]::before {
+    content: none;
+  }
+  .tbl.stack td[data-label=""] {
+    justify-content: flex-end;
+  }
+  .tbl.stack td:empty {
+    display: none;
+  }
+}
 
 /* ---------- tabs, segmented, toggle ---------- */
 .tabs {
@@ -1897,6 +1964,7 @@ a.adm-user:hover b {
   bottom: -20px;
   font-size: 10px;
   color: var(--mut);
+  white-space: nowrap;
 }
 .adm-weeks figcaption {
   margin-top: 28px;
@@ -1992,5 +2060,25 @@ a.adm-user:hover b {
   }
   .adm-msgbox {
     max-width: 92%;
+  }
+}
+
+/* ---------- admin console on phones ---------- */
+@media (max-width: 640px) {
+  .adm-table .adm-banner {
+    display: block;
+  }
+  .adm-note-new {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .adm-note-new .btn {
+    align-self: flex-start;
+  }
+  .adm-weeks-plot {
+    gap: 3px;
+  }
+  .adm-weeks-plot > div:nth-child(even) small {
+    display: none;
   }
 }

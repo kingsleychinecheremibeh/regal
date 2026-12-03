@@ -97,6 +97,16 @@ export function Empty({
   );
 }
 
+// Plain text of a header cell, used as the label when rows stack on phones.
+const cellText = (node: React.ReactNode): string =>
+  typeof node === "string" || typeof node === "number"
+    ? String(node)
+    : Array.isArray(node)
+      ? node.map(cellText).join("")
+      : node && typeof node === "object" && "props" in node
+        ? cellText((node.props as { children?: React.ReactNode }).children)
+        : "";
+
 export function Table({
   head,
   rows,
@@ -106,8 +116,9 @@ export function Table({
   rows: React.ReactNode[][];
   empty?: React.ReactNode;
 }) {
+  const labels = head.map(cellText);
   return (
-    <div className="tbl">
+    <div className={head.length >= 3 ? "tbl stack" : "tbl"}>
       <table>
         <thead>
           <tr>
@@ -123,7 +134,9 @@ export function Table({
             rows.map((row, index) => (
               <tr key={index}>
                 {row.map((cell, i) => (
-                  <td key={i}>{cell}</td>
+                  <td key={i} data-label={labels[i] ?? ""}>
+                    {cell}
+                  </td>
                 ))}
               </tr>
             ))
