@@ -140,3 +140,19 @@ Rebuild and repackage, upload the new zip, repeat step 2 for that app (including
 ## Other hosts
 
 If the host allows outbound port 5432, leave `DATABASE_DRIVER` unset to use the standard PostgreSQL driver. If its glibc is 2.34 or newer (`ldd --version`), argon2's prebuilt binary works and the compile step can be skipped.
+
+## Regvalvest domain (regvalvest.com)
+
+Added 3 December 2026. The same two Node.js apps serve both the old and the new domain:
+
+| Domain | Folder | Serves |
+| --- | --- | --- |
+| `regvalvest.com` (addon), `www` redirects to it | `~/regvalvest.com` | website app `~/turboxglobal-web/app` |
+| `api.regvalvest.com` | `~/api.regvalvest.com` | API app `~/turboxglobal-api/app` |
+
+- Each folder's `.htaccess` (copies in `scripts/cpanel/htaccess/`) holds the Passenger block pointing at the app, plus the www → bare domain and force-HTTPS redirects. Files under `/.well-known/` are served directly so certificate checks work.
+- The API's `CORS_ORIGINS` lists `https://turboxglobal.com`, `https://regvalvest.com` and `https://www.regvalvest.com`.
+- SSL: one Let's Encrypt certificate for `regvalvest.com`, `www.regvalvest.com` and `api.regvalvest.com`, issued with the existing `~/.acme.sh` (webroot) and installed with `--deploy-hook cpanel_uapi`. The existing acme.sh cron renews it automatically; no AutoSSL on this account.
+- Updating the site is unchanged: push, then GitHub **Actions → Deploy**. Both domains pick up every deploy because they run the same apps.
+
+Still to do when switching fully to the new domain: set the API's `PUBLIC_WEB_URL` to `https://regvalvest.com` (links in emails), build the website with `API_PROXY_TARGET=https://api.regvalvest.com`, update the URLs in `.github/workflows/deploy.yml`, and redirect `turboxglobal.com` to `regvalvest.com`.

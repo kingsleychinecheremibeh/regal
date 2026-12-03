@@ -1,0 +1,20 @@
+Options -Indexes
+
+RewriteEngine On
+# www -> bare domain (certificate checks under /.well-known/ pass through)
+RewriteCond %{HTTP_HOST} ^www\.regvalvest\.com$ [NC]
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule ^ https://regvalvest.com%{REQUEST_URI} [R=301,L]
+
+# Force HTTPS
+RewriteCond %{HTTPS} !=on
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule ^ https://regvalvest.com%{REQUEST_URI} [R=301,L]
+
+# DO NOT REMOVE. CLOUDLINUX PASSENGER CONFIGURATION BEGIN
+PassengerAppRoot "/home/turbudce/turboxglobal-web/app"
+PassengerBaseURI "/"
+PassengerNodejs "/home/turbudce/nodevenv/turboxglobal-web/app/22/bin/node"
+PassengerAppType node
+PassengerStartupFile server.js
+# DO NOT REMOVE. CLOUDLINUX PASSENGER CONFIGURATION END
