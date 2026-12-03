@@ -9,8 +9,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  SITE_URL: https://turboxglobal.com
-  API_URL: http://api.turboxglobal.com
+  SITE_URL: https://regvalvest.com
+  API_URL: https://api.regvalvest.com
 
 jobs:
   deploy:

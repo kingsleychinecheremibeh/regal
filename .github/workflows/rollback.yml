@@ -42,7 +42,7 @@ jobs:
         run: |
           for i in $(seq 1 18); do
             sleep 5
-            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 https://turboxglobal.com/sign-in || true)
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 https://regvalvest.com/sign-in || true)
             echo "web=$code"
             [ "$code" = 200 ] && exit 0
           done

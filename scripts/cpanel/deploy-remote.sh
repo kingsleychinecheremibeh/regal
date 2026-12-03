@@ -30,8 +30,8 @@ fi
 
 echo "== Test start on spare ports"
 (cd api/app && NODE_ENV=production PORT=4390 DATABASE_URL=postgresql://x:y@127.0.0.1:1/x \
-  DATABASE_DRIVER=neon-websocket CORS_ORIGINS=https://turboxglobal.com \
-  PUBLIC_WEB_URL=https://turboxglobal.com timeout 25 "$NODE" dist/main.js > "$STAGE/api-boot.log" 2>&1 &)
+  DATABASE_DRIVER=neon-websocket CORS_ORIGINS=https://regvalvest.com \
+  PUBLIC_WEB_URL=https://regvalvest.com timeout 25 "$NODE" dist/main.js > "$STAGE/api-boot.log" 2>&1 &)
 (cd web/app && NODE_ENV=production PORT=3390 HOSTNAME=127.0.0.1 timeout 25 "$NODE" server.js > "$STAGE/web-boot.log" 2>&1 &)
 ok=0
 for _ in $(seq 1 20); do
