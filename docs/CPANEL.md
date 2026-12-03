@@ -156,3 +156,12 @@ Added 3 December 2026. The same two Node.js apps serve both the old and the new 
 - Updating the site is unchanged: push, then GitHub **Actions → Deploy**. Both domains pick up every deploy because they run the same apps.
 
 Still to do when switching fully to the new domain: set the API's `PUBLIC_WEB_URL` to `https://regvalvest.com` (links in emails), build the website with `API_PROXY_TARGET=https://api.regvalvest.com`, update the URLs in `.github/workflows/deploy.yml`, and redirect `turboxglobal.com` to `regvalvest.com`.
+
+### Cutover to regvalvest.com (3 Dec 2026)
+
+- API `PUBLIC_WEB_URL=https://regvalvest.com` (email links); CORS keeps turboxglobal.com too.
+- Web `API_PROXY_TARGET=https://api.regvalvest.com` (runtime env and the Deploy build).
+- Deploy/Rollback health checks use regvalvest.com. SSH still connects via `turboxglobal.com:21098` (same server), so the pinned host key is unchanged.
+- `~/public_html/.htaccess` 301-redirects turboxglobal.com (and www) to regvalvest.com, except `/.well-known/` so acme.sh renewals keep working. Backup: `.htaccess.pre-regvalvest`. Copy in `scripts/cpanel/htaccess/turboxglobal.com.htaccess`.
+- api.turboxglobal.com still serves the API (not redirected) so nothing old breaks.
+- Email still sends from `EMAIL_FROM=no-reply@turboxglobal.com` until regvalvest.com is verified in Resend.
