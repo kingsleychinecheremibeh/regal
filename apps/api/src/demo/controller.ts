@@ -29,10 +29,16 @@ import {
 } from "@nestjs/swagger";
 import type { Response } from "express";
 import { SessionGuard } from "../auth";
+import { type AppConfig } from "../config";
+import { CONFIG } from "../db/database";
+import { siteFor } from "../site";
 import { MoneyService } from "./money";
 import { RecordsService } from "./records";
 
-type UserRequest = { userId: string };
+type UserRequest = {
+  userId: string;
+  headers: Record<string, string | string[] | undefined>;
+};
 
 function SimulatedAction(summary: string, example: Record<string, unknown>) {
   return applyDecorators(
@@ -61,6 +67,7 @@ export class DemoController {
   constructor(
     @Inject(MoneyService) private readonly money: MoneyService,
     @Inject(RecordsService) private readonly records: RecordsService,
+    @Inject(CONFIG) private readonly config: AppConfig,
   ) {}
 
   @Get("state")
@@ -312,10 +319,11 @@ export class DemoController {
     @Query() query: Record<string, unknown>,
     @Res() res: Response,
   ) {
-    const body = await this.records.csv(req.userId, query);
+    const site = siteFor(req.headers, this.config);
+    const body = await this.records.csv(req.userId, query, site);
     res
       .type("text/csv; charset=utf-8")
-      .attachment("regvalvest-transactions.csv")
+      .attachment(`${site.slug}-transactions.csv`)
       .send(body);
   }
 
@@ -340,7 +348,12 @@ export class DemoController {
     @Query() query: Record<string, unknown>,
     @Res() res: Response,
   ) {
-    const file = await this.records.statement(req.userId, period, query);
+    const file = await this.records.statement(
+      req.userId,
+      period,
+      query,
+      siteFor(req.headers, this.config),
+    );
     res.type(file.type);
     if (file.type.startsWith("text/csv")) res.attachment(file.name);
     else

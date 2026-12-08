@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useBrand } from "@/components/brand-context";
 import { Modal, Table } from "@/components/dashboard/ui";
 import { date, dateTime } from "@/lib/format";
 import {
@@ -31,6 +32,7 @@ const ROLES: [AdminRole, string][] = [
 ];
 
 export function AdminTeam() {
+  const { name } = useBrand();
   const { data, error, reload } = useAdmin<Member[]>("admin/team");
   const me = useMe();
   const { busy, notice, run } = useAction(reload);
@@ -53,7 +55,7 @@ export function AdminTeam() {
           <section className="card pad">
             <h3 className="adm-h3">Add a team member</h3>
             <p className="xs mut">
-              They need a Regvalvest account first. Their access starts the next
+              They need a {name} account first. Their access starts the next
               time they sign in.
             </p>
             <label className="adm-field">

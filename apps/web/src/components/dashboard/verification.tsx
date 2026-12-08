@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useBrand } from "@/components/brand-context";
 import { api } from "@/lib/api";
 import { dateTime } from "@/lib/format";
 import { CaseStatus, useAction, useData } from "./context";
@@ -109,6 +110,7 @@ function KycForm({
   onSave: (value: unknown) => void;
   pending: boolean;
 }) {
+  const { name } = useBrand();
   const [doc, setDoc] = useState({
     type: "passport",
     country: "",
@@ -210,7 +212,7 @@ function KycForm({
           <option value="other">Other</option>
         </select>
       </Field>
-      <Field label="What will you use Regvalvest for?" id="k-purpose">
+      <Field label={`What will you use ${name} for?`} id="k-purpose">
         <select
           id="k-purpose"
           value={q.purpose}

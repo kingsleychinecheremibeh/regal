@@ -1,4 +1,5 @@
 import { randomBytes, createHash } from "node:crypto";
+import { siteFor, type Site } from "./site";
 import {
   argon2id,
   hash as hashPassword,
@@ -125,6 +126,11 @@ export class AuthService {
       throw new ForbiddenException("Origin required");
   }
 
+  /** Which of the two websites (name and address) this request came from. */
+  site(req: Request): Site {
+    return siteFor(req.headers, this.config);
+  }
+
   private requireEmail(): void {
     if (!this.config.RESEND_API_KEY || !this.config.EMAIL_FROM)
       throw new ServiceUnavailableException("Email delivery is not configured");
@@ -135,9 +141,10 @@ export class AuthService {
     subject: string,
     path: string,
     rawToken: string,
+    site: Site,
   ): Promise<void> {
     this.requireEmail();
-    const url = `${this.config.PUBLIC_WEB_URL}${path}#token=${encodeURIComponent(rawToken)}`;
+    const url = `${site.url}${path}#token=${encodeURIComponent(rawToken)}`;
     let response: globalThis.Response;
     try {
       response = await fetch("https://api.resend.com/emails", {
@@ -161,7 +168,7 @@ export class AuthService {
       throw new ServiceUnavailableException("Email could not be delivered");
   }
 
-  async register(body: unknown): Promise<{ message: string }> {
+  async register(body: unknown, site: Site): Promise<{ message: string }> {
     const input = parse(registerInput, body);
     this.requireEmail();
     const existing = await this.database.db
@@ -200,7 +207,7 @@ export class AuthService {
         );
       throw error;
     }
-    await this.issueEmailToken(user.id, user.email, "verify");
+    await this.issueEmailToken(user.id, user.email, "verify", site);
     return { message: "Account created. Check your email to verify it." };
   }
 
@@ -208,6 +215,7 @@ export class AuthService {
     userId: string,
     to: string,
     purpose: "verify" | "reset",
+    site: Site,
   ): Promise<void> {
     const rawToken = token();
     const expiresAt = new Date(
@@ -221,14 +229,15 @@ export class AuthService {
     await this.sendEmail(
       to,
       purpose === "verify"
-        ? "Verify your Regvalvest account"
-        : "Reset your Regvalvest password",
+        ? `Verify your ${site.name} account`
+        : `Reset your ${site.name} password`,
       purpose === "verify" ? "/verify" : "/reset-password",
       rawToken,
+      site,
     );
   }
 
-  async resend(body: unknown): Promise<{ message: string }> {
+  async resend(body: unknown, site: Site): Promise<{ message: string }> {
     const { email: address } = parse(z.strictObject({ email }), body);
     this.requireEmail();
     const rows = await this.database.db
@@ -238,7 +247,7 @@ export class AuthService {
       .limit(1);
     if (rows[0] && !rows[0].emailVerifiedAt) {
       try {
-        await this.issueEmailToken(rows[0].id, address, "verify");
+        await this.issueEmailToken(rows[0].id, address, "verify", site);
       } catch {
         this.logger.warn({ event: "verification_email_delivery_failed" });
       }
@@ -246,7 +255,7 @@ export class AuthService {
     return { message: "If verification is needed, an email has been sent." };
   }
 
-  async forgot(body: unknown): Promise<{ message: string }> {
+  async forgot(body: unknown, site: Site): Promise<{ message: string }> {
     const { email: address } = parse(z.strictObject({ email }), body);
     this.requireEmail();
     const rows = await this.database.db
@@ -256,7 +265,7 @@ export class AuthService {
       .limit(1);
     if (rows[0]) {
       try {
-        await this.issueEmailToken(rows[0].id, address, "reset");
+        await this.issueEmailToken(rows[0].id, address, "reset", site);
       } catch {
         this.logger.warn({ event: "reset_email_delivery_failed" });
       }
@@ -537,8 +546,8 @@ export class AuthController {
   })
   @UseGuards(ThrottlerGuard)
   @Throttle({ default: { limit: 5, ttl: 60000 } })
-  register(@Body() body: unknown) {
-    return this.auth.register(body);
+  register(@Body() body: unknown, @Req() req: Request) {
+    return this.auth.register(body, this.auth.site(req));
   }
   @Post("login")
   @ApiOperation({ summary: "Sign in and set an HttpOnly session cookie" })
@@ -593,8 +602,8 @@ export class AuthController {
   @HttpCode(200)
   @UseGuards(ThrottlerGuard)
   @Throttle({ default: { limit: 3, ttl: 60000 } })
-  resend(@Body() body: unknown) {
-    return this.auth.resend(body);
+  resend(@Body() body: unknown, @Req() req: Request) {
+    return this.auth.resend(body, this.auth.site(req));
   }
   @Post("forgot-password")
   @ApiOperation({
@@ -611,8 +620,8 @@ export class AuthController {
   @HttpCode(200)
   @UseGuards(ThrottlerGuard)
   @Throttle({ default: { limit: 3, ttl: 60000 } })
-  forgot(@Body() body: unknown) {
-    return this.auth.forgot(body);
+  forgot(@Body() body: unknown, @Req() req: Request) {
+    return this.auth.forgot(body, this.auth.site(req));
   }
   @Post("reset-password")
   @ApiOperation({ summary: "Consume a reset token and revoke all sessions" })

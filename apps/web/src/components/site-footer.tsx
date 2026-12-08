@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/logo";
+import { brandText } from "@/lib/brand";
+import { getBrand } from "@/lib/brand-server";
 
 const columns: [string, [string, string][]][] = [
   [
@@ -39,7 +41,8 @@ const columns: [string, [string, string][]][] = [
 const DISCLAIMER =
   "Regvalvest is a financial technology company, not a bank. Instant swaps, crypto card services, and other financial products and services are provided through our network of licensed and regulated third-party partners.";
 
-export function SiteFooter() {
+export async function SiteFooter() {
+  const brand = await getBrand();
   return (
     <footer className="f">
       <div className="wrap">
@@ -64,7 +67,7 @@ export function SiteFooter() {
         </div>
         <div className="f-bottom">
           <span>
-            © {new Date().getFullYear()} Regvalvest. All rights reserved.
+            © {new Date().getFullYear()} {brand.name}. All rights reserved.
           </span>
           <div className="f-legal">
             <Link href="/terms">Terms</Link>
@@ -72,7 +75,7 @@ export function SiteFooter() {
             <Link href="/contact">Contact</Link>
           </div>
         </div>
-        <p className="f-note">{DISCLAIMER}</p>
+        <p className="f-note">{brandText(DISCLAIMER, brand)}</p>
       </div>
     </footer>
   );

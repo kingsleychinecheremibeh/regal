@@ -2,8 +2,11 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { AdminShell } from "@/components/admin/shell";
 import type { AdminRole } from "@/components/admin/shared";
+import { getBrand } from "@/lib/brand-server";
 
-export const metadata = { title: "Admin · Regvalvest" };
+export async function generateMetadata() {
+  return { title: `Admin · ${(await getBrand()).name}` };
+}
 
 /** Every admin page is checked on the server before anything renders. */
 export default async function AdminLayout({

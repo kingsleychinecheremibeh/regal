@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Bell, Eye, EyeOff, Menu, PanelLeft, ShieldCheck } from "lucide-react";
+import { useBrand } from "@/components/brand-context";
 import { Logo } from "@/components/logo";
 import { api } from "@/lib/api";
 import { label } from "@/lib/format";
@@ -62,6 +63,7 @@ function Frame({
 }) {
   const path = usePathname();
   const router = useRouter();
+  const { t } = useBrand();
   const { state, hide, setHide } = useDash();
   const [collapsed, setCollapsed] = useState(false);
   const [mobile, setMobile] = useState(false);
@@ -95,7 +97,7 @@ function Frame({
 
   function search(value: string) {
     const page = modules.find(
-      (item) => item.label.toLowerCase() === value.toLowerCase(),
+      (item) => t(item.label).toLowerCase() === value.toLowerCase(),
     );
     if (page) router.push(moduleHref(page.slug));
     else if (SYMBOLS[value])
@@ -124,12 +126,12 @@ function Frame({
                   key={item.slug}
                   href={href}
                   aria-current={current ? "page" : undefined}
-                  title={item.label}
+                  title={t(item.label)}
                   onClick={() => setMobile(false)}
                 >
                   <item.icon size={18} aria-hidden="true" />
                   <span className="lb">
-                    {item.label}
+                    {t(item.label)}
                     {item.slug === "notifications" && unread
                       ? ` (${unread})`
                       : ""}
@@ -165,7 +167,7 @@ function Frame({
           />
           <datalist id="global-search">
             {modules.map((item) => (
-              <option key={item.slug} value={item.label} />
+              <option key={item.slug} value={t(item.label)} />
             ))}
             {ASSETS.map((name) => (
               <option key={name} value={name} />

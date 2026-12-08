@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useBrand } from "@/components/brand-context";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { label, money, qty } from "@/lib/format";
@@ -35,6 +36,7 @@ const QUICK = [
 ] as const;
 
 export function Overview() {
+  const { pay } = useBrand();
   const router = useRouter();
   const { state, verified } = useDash();
   const mask = useMask();
@@ -101,7 +103,7 @@ export function Overview() {
 
   const products: [string, string, boolean?][] = [
     ["TradeHUB", "tradehub"],
-    ["RegvalPay", "turboxpay"],
+    [pay, "turboxpay"],
     ["Global Accounts", "accounts"],
     ["Virtual Cards", "cards"],
     ["Wealth", "wealth"],

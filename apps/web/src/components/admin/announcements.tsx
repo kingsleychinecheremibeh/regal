@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useBrand } from "@/components/brand-context";
 import { Badge, Table } from "@/components/dashboard/ui";
 import { dateTime } from "@/lib/format";
 import { Head, Notice, useAction, useAdmin, useCan } from "./shared";
@@ -22,6 +23,7 @@ const TONES = [
 ] as const;
 
 export function AdminAnnouncements() {
+  const { name } = useBrand();
   const { data, error, reload } = useAdmin<Row[]>("admin/announcements");
   const { busy, notice, run } = useAction(reload);
   const can = useCan();
@@ -68,7 +70,7 @@ export function AdminAnnouncements() {
               maxLength={600}
               value={form.body}
               onChange={(e) => setForm({ ...form, body: e.target.value })}
-              placeholder="Regvalvest will be unavailable from 10pm to 10:30pm WAT."
+              placeholder={`${name} will be unavailable from 10pm to 10:30pm WAT.`}
             />
           </label>
           {(form.title || form.body) && (

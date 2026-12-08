@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useBrand } from "@/components/brand-context";
 import { Kpi } from "@/components/dashboard/ui";
 import { Donut } from "@/components/dashboard/charts";
 import { money } from "@/lib/format";
@@ -34,6 +35,7 @@ const FUNNEL = [
 ] as const;
 
 export function AdminOverview() {
+  const { name } = useBrand();
   const { data: o, error } = useAdmin<Overview>("admin/overview");
   if (error) return <p className="err-t">{error}</p>;
   if (!o)
@@ -55,7 +57,7 @@ export function AdminOverview() {
     <>
       <Head
         title="Overview"
-        sub="Accounts, verification and sandbox activity across Regvalvest."
+        sub={`Accounts, verification and sandbox activity across ${name}.`}
       />
 
       {(o.inReview > 0 || openTickets > 0) && (

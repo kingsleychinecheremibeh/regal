@@ -10,6 +10,7 @@ concurrency:
 
 env:
   SITE_URL: https://regvalvest.com
+  SITE2_URL: https://turboxglobal.com
   API_URL: https://api.regvalvest.com
 
 jobs:
@@ -74,8 +75,9 @@ jobs:
             sleep 5
             api=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$API_URL/api/v1/health" || true)
             web=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$SITE_URL/sign-in" || true)
-            echo "api=$api web=$web"
-            if [ "$api" = 200 ] && [ "$web" = 200 ]; then echo "Live and healthy."; exit 0; fi
+            web2=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$SITE2_URL/sign-in" || true)
+            echo "api=$api web=$web web2=$web2"
+            if [ "$api" = 200 ] && [ "$web" = 200 ] && [ "$web2" = 200 ]; then echo "Live and healthy."; exit 0; fi
           done
           echo "Live site unhealthy after deploy. Rolling back."
           ssh cpanel "bash -s" < scripts/cpanel/rollback-remote.sh

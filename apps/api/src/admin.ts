@@ -59,8 +59,15 @@ import {
 } from "./db/schema";
 import { DemoCore } from "./demo/core";
 import { RecordsService } from "./demo/records";
+import { siteFor } from "./site";
 
-type AdminRequest = { userId: string; adminRole: AdminRole; method: string };
+type Headers = Record<string, string | string[] | undefined>;
+type AdminRequest = {
+  userId: string;
+  adminRole: AdminRole;
+  method: string;
+  headers: Headers;
+};
 const PAGE_SIZE = 25;
 
 export const ADMIN_ROLES = [
@@ -485,9 +492,9 @@ export class AdminService {
     return { message: `${user.email} signed out of all devices.` };
   }
 
-  async passwordReset(adminId: string, id: string) {
+  async passwordReset(adminId: string, id: string, headers: Headers) {
     const user = await this.target(adminId, id);
-    await this.auth.forgot({ email: user.email });
+    await this.auth.forgot({ email: user.email }, siteFor(headers, this.config));
     await this.log(adminId, "user.password_reset", id);
     return { message: `Password reset email sent to ${user.email}.` };
   }
@@ -1300,7 +1307,7 @@ export class AdminController {
     @Req() req: AdminRequest,
     @Param("id", ParseUUIDPipe) id: string,
   ) {
-    return this.admin.passwordReset(req.userId, id);
+    return this.admin.passwordReset(req.userId, id, req.headers);
   }
 
   @Get("verifications")

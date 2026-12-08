@@ -10,6 +10,8 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { SiteIcon } from "@/components/site-icon";
 import { Steps } from "@/components/steps";
+import { brandData, brandText } from "@/lib/brand";
+import { getBrand } from "@/lib/brand-server";
 import { glossary, pages } from "@/lib/site-content";
 
 const modes = {
@@ -53,11 +55,14 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     slug in modes
       ? modes[slug as keyof typeof modes].title
       : pages[slug]?.title;
-  return title ? { title: `${title} · Regvalvest` } : {};
+  return title
+    ? { title: brandText(`${title} · Regvalvest`, await getBrand()) }
+    : {};
 }
 
 export default async function InformationPage({ params }: Params) {
   const { slug } = await params;
+  const brand = await getBrand();
   if (slug in modes) {
     const mode = slug as keyof typeof modes;
     return (
@@ -69,7 +74,7 @@ export default async function InformationPage({ params }: Params) {
               <AuthForm
                 mode={mode}
                 title={modes[mode].title}
-                note={modes[mode].note}
+                note={brandText(modes[mode].note, brand)}
               />
             </Suspense>
           </div>
@@ -77,8 +82,8 @@ export default async function InformationPage({ params }: Params) {
       </main>
     );
   }
-  const page = pages[slug];
-  if (!page) notFound();
+  if (!pages[slug]) notFound();
+  const page = brandData(pages[slug], brand);
   return (
     <>
       <SiteHeader />
@@ -146,7 +151,7 @@ export default async function InformationPage({ params }: Params) {
                   Glossary
                 </h2>
                 <div className="grid g2">
-                  {glossary.map(([term, text]) => (
+                  {brandData(glossary, brand).map(([term, text]) => (
                     <div className="card tile" key={term}>
                       <h3>{term}</h3>
                       <p className="mut m0">{text}</p>

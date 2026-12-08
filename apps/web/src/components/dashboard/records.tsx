@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useBrand } from "@/components/brand-context";
 import { useState } from "react";
 import { api } from "@/lib/api";
 import { FIAT, TYPE_LABEL, date, dateTime, money } from "@/lib/format";
@@ -629,6 +630,7 @@ function TicketThread({
   ticket: Ticket;
   onClose: () => void;
 }) {
+  const { name } = useBrand();
   const { data } = useData<ThreadData>(`demo/tickets/${ticket.id}`);
   const { pending, run } = useAction();
   const [text, setText] = useState("");
@@ -658,7 +660,7 @@ function TicketThread({
             className={`adm-msgbox ${m.fromStaff ? "staff" : "customer"}`}
           >
             <div className="xs mut">
-              {m.fromStaff ? "Regvalvest support" : "You"} ·{" "}
+              {m.fromStaff ? `${name} support` : "You"} ·{" "}
               {dateTime(m.createdAt)}
             </div>
             <p>{m.body}</p>

@@ -3,10 +3,12 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
+import { useBrand } from "@/components/brand-context";
 import { Logo } from "@/components/logo";
 import { nav } from "@/lib/site-content";
 
 export function SiteHeader() {
+  const { t } = useBrand();
   const [open, setOpen] = useState(false);
   const [menu, setMenu] = useState<string | null>(null);
   const ref = useRef<HTMLElement>(null);
@@ -63,7 +65,7 @@ export function SiteHeader() {
                 <div className="drop">
                   {groups[0][1].map(([slug, label]) => (
                     <Link key={slug} href={`/${slug}`}>
-                      {label}
+                      {t(label)}
                     </Link>
                   ))}
                 </div>
@@ -76,7 +78,7 @@ export function SiteHeader() {
                         <h4>{group}</h4>
                         {items.map(([slug, label]) => (
                           <Link key={slug} href={`/${slug}`}>
-                            {label}
+                            {t(label)}
                           </Link>
                         ))}
                       </div>

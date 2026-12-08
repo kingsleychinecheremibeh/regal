@@ -3,6 +3,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteIcon } from "@/components/site-icon";
 import { FaqList } from "@/components/faq-list";
+import { getBrand } from "@/lib/brand-server";
 import { WaitlistForm } from "@/components/waitlist-form";
 import { Steps } from "@/components/steps";
 import type { IconName } from "@/lib/site-content";
@@ -120,7 +121,8 @@ function HeroVisual() {
   );
 }
 
-export default function HomePage() {
+export default async function HomePage() {
+  const { pay } = await getBrand();
   return (
     <>
       <SiteHeader />
@@ -247,7 +249,7 @@ export default function HomePage() {
         <section className="s alt">
           <div className="wrap">
             <div className="sh">
-              <h2>Move money without borders with RegvalPay</h2>
+              <h2>Move money without borders with {pay}</h2>
               <p>
                 Send, pay and convert from one balance. The fee and exchange
                 rate are always upfront, and every payment comes with a receipt.
@@ -257,7 +259,7 @@ export default function HomePage() {
               <Tile
                 slug="turboxpay"
                 icon="pay"
-                title="RegvalPay"
+                title={pay}
                 text="Pay family, friends and suppliers from one balance."
               />
               <Tile

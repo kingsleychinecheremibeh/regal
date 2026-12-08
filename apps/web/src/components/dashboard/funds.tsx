@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useBrand } from "@/components/brand-context";
 import { useRef, useState } from "react";
 import { api, newKey } from "@/lib/api";
 import { FIAT } from "@/lib/format";
@@ -15,6 +16,7 @@ export function FundsModal({
   kind: "deposit" | "withdraw" | "receive";
   onClose: () => void;
 }) {
+  const { name } = useBrand();
   const { pending, run } = useAction();
   const [error, setError] = useState("");
   const [form, setForm] = useState({
@@ -125,7 +127,7 @@ export function FundsModal({
       <p className="xs mut">
         {deposit
           ? "Credited in about 10 seconds. No payment is taken before launch."
-          : "Checked against your balance and the 5,000 USD limit. No funds leave Regvalvest before launch."}
+          : `Checked against your balance and the 5,000 USD limit. No funds leave ${name} before launch.`}
       </p>
     </Modal>
   );

@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Figtree } from "next/font/google";
+import { BrandProvider } from "@/components/brand-context";
+import { brandText } from "@/lib/brand";
+import { getBrand } from "@/lib/brand-server";
 import "./globals.css";
 
 const display = Bricolage_Grotesque({
@@ -13,22 +16,31 @@ const body = Figtree({
   variable: "--font-body",
 });
 
-export const metadata: Metadata = {
-  title: "Regvalvest: Everything You Need to Build Wealth",
-  description:
-    "Regvalvest is one account to trade digital assets, send money across borders, hold USD, EUR and GBP, spend with virtual cards and grow your wealth.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const brand = await getBrand();
+  return {
+    title: brandText(
+      "Regvalvest: Everything You Need to Build Wealth",
+      brand,
+    ),
+    description: brandText(
+      "Regvalvest is one account to trade digital assets, send money across borders, hold USD, EUR and GBP, spend with virtual cards and grow your wealth.",
+      brand,
+    ),
+  };
+}
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const brand = await getBrand();
   return (
     <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body>
         <a className="skip" href="#main">
           Skip to content
         </a>
-        {children}
+        <BrandProvider brand={brand}>{children}</BrandProvider>
       </body>
     </html>
   );

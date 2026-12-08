@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useBrand } from "@/components/brand-context";
 import { useState } from "react";
 import { Badge, Table } from "@/components/dashboard/ui";
 import { date } from "@/lib/format";
@@ -46,6 +47,7 @@ export function AccountStatus({
 }
 
 export function AdminUsers() {
+  const { name } = useBrand();
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("all");
   const [page, setPage] = useState(1);
@@ -57,7 +59,7 @@ export function AdminUsers() {
     <>
       <Head
         title="Users"
-        sub="Everyone with a Regvalvest account. Open a user to see their profile and take action."
+        sub={`Everyone with a ${name} account. Open a user to see their profile and take action.`}
       />
       <Toolbar
         placeholder="Search by name or email"

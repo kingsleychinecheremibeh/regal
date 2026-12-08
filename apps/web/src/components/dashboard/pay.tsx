@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useBrand } from "@/components/brand-context";
 import { api, newKey } from "@/lib/api";
 import { FIAT, money } from "@/lib/format";
 import type { Tx } from "@/lib/types";
@@ -126,6 +127,7 @@ function AddBeneficiary({
 }
 
 export function Pay() {
+  const { pay } = useBrand();
   const { verified } = useDash();
   const [kind, setKind] = useState<"transfer" | "bill">("transfer");
   const [form, setForm] = useState({
@@ -217,7 +219,7 @@ export function Pay() {
 
   return (
     <>
-      <PageHead title="RegvalPay" sub="Send money and pay bills." />
+      <PageHead title={pay} sub="Send money and pay bills." />
       <Gate />
       <div className="grid g2">
         <div className="card pad">

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { useBrand } from "@/components/brand-context";
 import { RefreshCw } from "lucide-react";
 import { dateTime } from "@/lib/format";
 import { Head, useAdmin } from "./shared";
@@ -60,6 +61,7 @@ function Tile({
 }
 
 export function AdminStatus() {
+  const { name } = useBrand();
   const { data, error, reload } = useAdmin<Status>("admin/status");
   useEffect(() => {
     const timer = setInterval(reload, 30_000);
@@ -84,7 +86,7 @@ export function AdminStatus() {
     <>
       <Head
         title="System status"
-        sub="Live health of the Regvalvest platform. Refreshes every 30 seconds."
+        sub={`Live health of the ${name} platform. Refreshes every 30 seconds.`}
         action={
           <button className="btn btn-s btn-sm" onClick={reload}>
             <RefreshCw size={15} aria-hidden="true" /> Check now

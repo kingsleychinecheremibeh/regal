@@ -1,11 +1,13 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { useBrand } from "@/components/brand-context";
 import Link from "next/link";
 
 type Status = "idle" | "loading" | "success" | "error";
 
 export function WaitlistForm() {
+  const { name } = useBrand();
   const [email, setEmail] = useState("");
   const [consent, setConsent] = useState(false);
   const [status, setStatus] = useState<Status>("idle");
@@ -87,7 +89,7 @@ export function WaitlistForm() {
           disabled={status === "loading"}
         />
         <span className="mut">
-          I agree to receive Regvalvest launch updates by email. See the{" "}
+          I agree to receive {name} launch updates by email. See the{" "}
           <Link href="/privacy">privacy policy</Link>.
         </span>
       </label>

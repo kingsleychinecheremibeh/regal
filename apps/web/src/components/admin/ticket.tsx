@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useBrand } from "@/components/brand-context";
 import { useState } from "react";
 import { ArrowLeft } from "lucide-react";
 import { Badge } from "@/components/dashboard/ui";
@@ -29,6 +30,7 @@ type Thread = {
 };
 
 export function AdminTicket({ id }: { id: string }) {
+  const { name } = useBrand();
   const { data, error, reload } = useAdmin<Thread>(`admin/tickets/${id}`);
   const { busy, notice, run } = useAction(reload);
   const can = useCan();
@@ -94,7 +96,7 @@ export function AdminTicket({ id }: { id: string }) {
           >
             <div className="xs mut">
               {m.fromStaff
-                ? `${m.author ?? "Support"} (Regvalvest support)`
+                ? `${m.author ?? "Support"} (${name} support)`
                 : ticket.fullName}{" "}
               · {dateTime(m.createdAt)}
             </div>

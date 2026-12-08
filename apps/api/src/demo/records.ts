@@ -4,6 +4,7 @@ import {
   Injectable,
   NotFoundException,
 } from "@nestjs/common";
+import type { Site } from "../site";
 import { createHash, randomBytes } from "node:crypto";
 import {
   and,
@@ -424,7 +425,11 @@ export class RecordsService {
     return this.view(rows[0]);
   }
 
-  async csv(userId: string, query: Record<string, unknown>) {
+  async csv(
+    userId: string,
+    query: Record<string, unknown>,
+    site: Pick<Site, "name" | "slug"> = { name: "Regvalvest", slug: "regvalvest" },
+  ) {
     const { where, order } = this.filters(userId, query);
     const rows = await this.db
       .select()
@@ -464,7 +469,7 @@ export class RecordsService {
         .map(csvCell)
         .join(",");
     return [
-      "# Regvalvest. Balances before launch are not real funds.",
+      `# ${site.name}. Balances before launch are not real funds.`,
       header.join(","),
       ...rows.map(line),
     ].join("\n");
@@ -488,6 +493,7 @@ export class RecordsService {
     userId: string,
     period: string,
     query: Record<string, unknown>,
+    site: Pick<Site, "name" | "slug"> = { name: "Regvalvest", slug: "regvalvest" },
   ) {
     const input = parse(
       z.object({
@@ -554,10 +560,10 @@ export class RecordsService {
         lines,
       };
     });
-    const name = `regvalvest-statement-${input.period}-${input.account}.${input.format}`;
+    const name = `${site.slug}-statement-${input.period}-${input.account}.${input.format}`;
     if (input.format === "csv") {
       const body = [
-        "# Regvalvest statement. Balances before launch are not real funds.",
+        `# ${site.name} statement. Balances before launch are not real funds.`,
         "Currency,Date,Reference,Description,Amount,Balance,Status",
         ...sections.flatMap((s) => [
           [
@@ -597,7 +603,7 @@ export class RecordsService {
       );
     const body = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Statement ${input.period}</title><style>body{font:14px/1.5 system-ui,sans-serif;color:#0b1533;max-width:860px;margin:32px auto;padding:0 16px}h1{font-size:22px}table{border-collapse:collapse;width:100%;margin:12px 0 28px}th,td{padding:7px 10px;border-bottom:1px solid #e1e5ee;text-align:left}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}.demo{background:#fbf1dc;border-left:4px solid #e8b547;padding:10px 14px;border-radius:6px}@media print{.noprint{display:none}}</style></head><body>
 <p class="demo"><b>Pre-launch statement.</b> Balances before launch are not real funds. It is not a bank statement.</p>
-<h1>Regvalvest statement · ${escapeHtml(input.period)}</h1><p>Account holder: ${escapeHtml(user[0]?.fullName ?? "")}<br>Accounts: ${escapeHtml(input.account === "ALL" ? "All currencies" : input.account)}</p>
+<h1>${escapeHtml(site.name)} statement · ${escapeHtml(input.period)}</h1><p>Account holder: ${escapeHtml(user[0]?.fullName ?? "")}<br>Accounts: ${escapeHtml(input.account === "ALL" ? "All currencies" : input.account)}</p>
 <p class="noprint"><button onclick="print()">Print or save as PDF</button></p>
 ${sections
   .map(
