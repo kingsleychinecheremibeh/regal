@@ -1,10 +1,3 @@
-# Regvalvest move: send every turboxglobal.com page to regvalvest.com
-RewriteEngine On
-RewriteCond %{REQUEST_URI} !^/\.well-known/
-RewriteCond %{HTTP_HOST} ^(www\.)?turboxglobal\.com$ [NC]
-RewriteRule ^(.*)$ https://regvalvest.com/$1 [R=301,L]
-# End Regvalvest move
-
 # DO NOT REMOVE. CLOUDLINUX PASSENGER CONFIGURATION BEGIN
 PassengerAppRoot "/home/turbudce/turboxglobal-web/app"
 PassengerBaseURI "/"

@@ -165,3 +165,12 @@ Still to do when switching fully to the new domain: set the API's `PUBLIC_WEB_UR
 - `~/public_html/.htaccess` 301-redirects turboxglobal.com (and www) to regvalvest.com, except `/.well-known/` so acme.sh renewals keep working. Backup: `.htaccess.pre-regvalvest`. Copy in `scripts/cpanel/htaccess/turboxglobal.com.htaccess`.
 - api.turboxglobal.com still serves the API (not redirected) so nothing old breaks.
 - Email still sends from `EMAIL_FROM=no-reply@turboxglobal.com` until regvalvest.com is verified in Resend.
+
+### Two sites, shared accounts (8 Dec 2026)
+
+The client wants turboxglobal.com and regvalvest.com as separate websites with the same content, so the redirect above was removed (backup: `~/public_html/.htaccess.with-redirect`).
+
+- One web app and one API serve both domains. The web app reads the request host (`apps/web/src/lib/brand.ts`) and shows TurboXGlobal on turboxglobal.com and Regvalvest everywhere else. Copy is written once with the Regvalvest names; `brandText` and `brandData` swap them.
+- Accounts, admin console and database are shared.
+- Emails, statements and CSV downloads use the site the person came from (`apps/api/src/site.ts`). Only origins in `CORS_ORIGINS`/`PUBLIC_WEB_URL` are trusted for links.
+- Deploy health check now requires both sites to answer.
