@@ -1,13 +1,15 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { DashboardShell } from "@/components/dashboard-shell";
+import { CUSTOMER_VIEW } from "@/lib/customer-view";
 
 export default async function DashboardLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const cookie = (await cookies()).toString();
+  const jar = await cookies();
+  const cookie = jar.toString();
   const api = (
     process.env.API_PROXY_TARGET ||
     process.env.NEXT_PUBLIC_API_URL ||
@@ -29,6 +31,8 @@ export default async function DashboardLayout({
     /* A failed API lookup must never open the dashboard. */
   }
   if (!user) redirect("/sign-in?next=/dashboard");
+  // Admins work in the admin console unless they chose "My dashboard" there.
+  if (user.isAdmin && !jar.has(CUSTOMER_VIEW)) redirect("/admin");
   return (
     <DashboardShell isAdmin={Boolean(user.isAdmin)}>{children}</DashboardShell>
   );

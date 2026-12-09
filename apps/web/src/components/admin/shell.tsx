@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { setCustomerView } from "@/lib/customer-view";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import {
@@ -106,7 +107,13 @@ export function AdminShell({
             <b>{name}</b>
             <span>{email}</span>
             <span className="adm-role">{ROLE_LABEL[role]}</span>
-            <Link href="/dashboard" onClick={() => setMobile(false)}>
+            <Link
+              href="/dashboard"
+              onClick={() => {
+                setCustomerView(true);
+                setMobile(false);
+              }}
+            >
               <ArrowLeft size={15} aria-hidden="true" /> My dashboard
             </Link>
             <button type="button" onClick={signOut}>

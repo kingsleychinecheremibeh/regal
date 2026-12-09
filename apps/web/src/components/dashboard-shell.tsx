@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { setCustomerView } from "@/lib/customer-view";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Bell, Eye, EyeOff, Menu, PanelLeft, ShieldCheck } from "lucide-react";
@@ -193,7 +194,11 @@ function Frame({
             {hide ? <EyeOff size={18} /> : <Eye size={18} />}
           </button>
           {isAdmin && (
-            <Link className="btn btn-p btn-sm" href="/admin">
+            <Link
+              className="btn btn-p btn-sm"
+              href="/admin"
+              onClick={() => setCustomerView(false)}
+            >
               <ShieldCheck size={16} aria-hidden="true" />
               <span className="hide-m">Admin console</span>
             </Link>
@@ -237,7 +242,11 @@ function Frame({
                 </div>
                 <div className="row mt">
                   {isAdmin && (
-                    <Link className="btn btn-p btn-sm" href="/admin">
+                    <Link
+                      className="btn btn-p btn-sm"
+                      href="/admin"
+                      onClick={() => setCustomerView(false)}
+                    >
                       Admin console
                     </Link>
                   )}

@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { setCustomerView } from "@/lib/customer-view";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 
@@ -90,13 +91,12 @@ export function AuthForm({
             : result.message || "Request failed",
         );
       if (mode === "sign-in") {
-        // Admins land in the admin console, everyone else in their dashboard.
-        // A "next" link is followed only inside an area the account may use.
+        // Admins always land in the admin console (or the admin page they
+        // asked for), everyone else in their dashboard.
         const isAdmin = Boolean(result?.user?.isAdmin);
         const destination = search.get("next");
-        const allowed = isAdmin
-          ? /^\/(dashboard|admin)(\/|$|\?)/
-          : /^\/dashboard(\/|$|\?)/;
+        const allowed = isAdmin ? /^\/admin(\/|$|\?)/ : /^\/dashboard(\/|$|\?)/;
+        setCustomerView(false);
         router.replace(
           destination && allowed.test(destination)
             ? destination
