@@ -35,7 +35,11 @@ export default async function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   const brand = await getBrand();
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
+    <html
+      lang="en"
+      data-brand={brand.key}
+      className={`${display.variable} ${body.variable}`}
+    >
       <body>
         <a className="skip" href="#main">
           Skip to content

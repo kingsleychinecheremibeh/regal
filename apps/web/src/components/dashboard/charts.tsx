@@ -1,6 +1,7 @@
+// The first two follow the site's palette (see --lemon and --chart-2).
 const COLORS = [
-  "#C7F000",
-  "#E8B547",
+  "var(--lemon)",
+  "var(--chart-2)",
   "#5B7BD5",
   "#16845B",
   "#8FA0CC",
@@ -85,14 +86,14 @@ export function Donut({
           cy={c}
           r={49}
           fill="none"
-          stroke={color}
+          style={{ stroke: color }}
           strokeWidth={22}
         />
       ) : share > 0 ? (
         <path
           key={item.label}
           d={`M${pt(R, start)}A${R} ${R} 0 ${large} 1 ${pt(R, end)}L${pt(r, end)}A${r} ${r} 0 ${large} 0 ${pt(r, start)}Z`}
-          fill={color}
+          style={{ fill: color }}
         />
       ) : null;
     return node;

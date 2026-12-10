@@ -16,11 +16,38 @@ export type SitePage = {
   title: string;
   icon: IconName;
   lead: string;
+  /** Paragraphs of running text, shown before any feature cards. */
+  body?: string[];
   features: [string, string][];
   steps: string[];
   form?: string;
   legal?: [string, string][];
   cta?: boolean;
+};
+
+/**
+ * Pages whose copy differs per site. A page listed here replaces the shared
+ * one in `pages` on that site only; it is shown exactly as written.
+ */
+export const brandPages: Partial<
+  Record<"regvalvest" | "turboxglobal", Record<string, SitePage>>
+> = {
+  regvalvest: {
+    about: {
+      title: "About Regvalvest",
+      icon: "globe",
+      lead: "Regvalvest — A Smarter, More Connected Financial Future.",
+      body: [
+        "Regvalvest is building an integrated, technology-driven financial ecosystem designed to make financial services, digital asset trading, payments, and investment opportunities more accessible, efficient, and interconnected.",
+        "Our vision is to simplify the way individuals and businesses manage, move, grow, and deploy their money through a unified digital platform. Our planned and developing service ecosystem spans digital asset trading, payment solutions, utility bill payments, international money transfers, savings solutions, and access to investment opportunities across multiple asset classes, including real estate, stocks and ETFs, agriculture, and cryptocurrencies.",
+        "By bringing these services together within a streamlined digital experience, Regvalvest aims to bridge the gap between traditional financial services and the emerging digital economy, helping users navigate an increasingly connected global marketplace with greater convenience and flexibility.",
+        "Our mission is to make financial access simpler, transactions more seamless, and investment opportunities more accessible — empowering individuals and businesses to participate in the future of finance, responsibly and confidently.",
+        "Regvalvest is committed to building a trusted, scalable, and compliance-conscious platform, working with appropriate technology providers, financial institutions, and authorised service partners to support secure operations, transparency, and sustainable growth.",
+      ],
+      features: [],
+      steps: [],
+    },
+  },
 };
 
 export const pages: Record<string, SitePage> = {

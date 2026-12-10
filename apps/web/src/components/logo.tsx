@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useBrand } from "./brand-context";
 
-/** Monogram on the brand lime with the gold accent dot: "R" or "X" per site. */
+/** Monogram per site: lime "X" for TurboXGlobal, gold "R" for Regvalvest. */
 export function LogoMark({ size = 32 }: { size?: number }) {
   const { key } = useBrand();
   if (key === "turboxglobal")
@@ -21,16 +21,16 @@ export function LogoMark({ size = 32 }: { size?: number }) {
     );
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
-      <rect width="32" height="32" rx="8" fill="#C7F000" />
+      <rect width="32" height="32" rx="8" fill="#E8B547" />
       <path
         d="M11 24V8h6.5a4.75 4.75 0 0 1 0 9.5H11M16.5 17.5L22 24"
         fill="none"
-        stroke="#0B1533"
+        stroke="#24124A"
         strokeWidth="3.2"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <circle cx="23.5" cy="9.5" r="2.2" fill="#E8B547" />
+      <circle cx="23.5" cy="9.5" r="2.2" fill="#FFF6DD" />
     </svg>
   );
 }

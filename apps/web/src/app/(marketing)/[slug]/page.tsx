@@ -12,7 +12,7 @@ import { SiteIcon } from "@/components/site-icon";
 import { Steps } from "@/components/steps";
 import { brandData, brandText } from "@/lib/brand";
 import { getBrand } from "@/lib/brand-server";
-import { glossary, pages } from "@/lib/site-content";
+import { brandPages, glossary, pages } from "@/lib/site-content";
 
 const modes = {
   "sign-up": {
@@ -51,13 +51,12 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
+  const brand = await getBrand();
   const title =
     slug in modes
       ? modes[slug as keyof typeof modes].title
-      : pages[slug]?.title;
-  return title
-    ? { title: brandText(`${title} · Regvalvest`, await getBrand()) }
-    : {};
+      : (brandPages[brand.key]?.[slug] ?? pages[slug])?.title;
+  return title ? { title: brandText(`${title} · Regvalvest`, brand) } : {};
 }
 
 export default async function InformationPage({ params }: Params) {
@@ -82,8 +81,9 @@ export default async function InformationPage({ params }: Params) {
       </main>
     );
   }
-  if (!pages[slug]) notFound();
-  const page = brandData(pages[slug], brand);
+  const own = brandPages[brand.key]?.[slug];
+  if (!own && !pages[slug]) notFound();
+  const page = own ?? brandData(pages[slug], brand);
   return (
     <>
       <SiteHeader />
@@ -109,6 +109,13 @@ export default async function InformationPage({ params }: Params) {
         </div>
         <section className="s">
           <div className="wrap">
+            {page.body && (
+              <div className="prose about-body">
+                {page.body.map((text) => (
+                  <p key={text.slice(0, 40)}>{text}</p>
+                ))}
+              </div>
+            )}
             {page.features.length > 0 && (
               <div className="grid g2">
                 {page.features.map(([title, text]) => (

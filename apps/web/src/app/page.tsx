@@ -34,7 +34,7 @@ function HeroVisual() {
   return (
     <div className="vis" aria-hidden="true">
       <div className="panel" style={{ left: 0, top: 10, width: "78%" }}>
-        <div style={{ fontWeight: 600, color: "#586179", fontSize: 14 }}>
+        <div style={{ fontWeight: 600, color: "var(--mut)", fontSize: 14 }}>
           Your accounts
         </div>
         <div style={{ margin: "10px 0" }}>
@@ -52,7 +52,7 @@ function HeroVisual() {
         >
           <path
             d="M0 70L40 58 80 64 120 40 160 48 200 24 240 30 300 8L300 90L0 90Z"
-            fill="#0B1533"
+            style={{ fill: "var(--navy)" }}
             opacity=".08"
           />
           <path
@@ -72,7 +72,7 @@ function HeroVisual() {
             width: 34,
             height: 24,
             borderRadius: 5,
-            background: "#E8B547",
+            background: "var(--gold)",
           }}
         />
         <div
@@ -80,7 +80,7 @@ function HeroVisual() {
             marginTop: 46,
             fontWeight: 600,
             letterSpacing: ".14em",
-            color: "#C9D1E6",
+            color: "var(--on-navy)",
           }}
         >
           •••• •••• •••• ••••
@@ -102,7 +102,7 @@ function HeroVisual() {
             width: 34,
             height: 34,
             borderRadius: "50%",
-            background: "#C7F000",
+            background: "var(--lemon)",
             display: "grid",
             placeItems: "center",
             fontWeight: 700,
@@ -112,7 +112,7 @@ function HeroVisual() {
         </span>
         <div>
           <b>Payment sent</b>
-          <div style={{ fontSize: 13, color: "#586179" }}>
+          <div style={{ fontSize: 13, color: "var(--mut)" }}>
             Receipt saved to history
           </div>
         </div>
@@ -363,7 +363,10 @@ export default async function HomePage() {
               </div>
               <div
                 className="card tile"
-                style={{ background: "#111B3B", borderColor: "#25315C" }}
+                style={{
+                  background: "var(--navy-2)",
+                  borderColor: "rgba(255, 255, 255, 0.12)",
+                }}
               >
                 <h3>Included with every card</h3>
                 <p className="mut m0">
