@@ -1,11 +1,11 @@
-// The first two follow the site's palette (see --lemon and --chart-2).
+// Chart colours follow the site's palette (see the tokens in globals.css).
 const COLORS = [
   "var(--lemon)",
   "var(--chart-2)",
-  "#5B7BD5",
-  "#16845B",
-  "#8FA0CC",
-  "#C83C48",
+  "var(--gold)",
+  "var(--ok)",
+  "var(--mut)",
+  "var(--err)",
 ];
 
 export function Spark({

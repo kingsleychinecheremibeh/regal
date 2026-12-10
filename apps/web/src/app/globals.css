@@ -1,106 +1,111 @@
 @import "tailwindcss";
 
-/* ---------- Regvalvest design tokens ---------- */
-:root {
-  --navy: #0b1533;
-  --navy-2: #111b3b;
-  --lemon: #c7f000;
-  --lemon-hover: #d6ff2e;
-  --ring: rgba(199, 240, 0, 0.45);
-  --chart-2: #e8b547;
-  --btn-d-dark: #22305e;
-  --gold: #e8b547;
-  --ok: #16845b;
-  --err: #c83c48;
-  --bg: #ffffff;
+/* ---------- design tokens ----------
+   Two palettes, chosen by data-brand on <html> (set from the domain).
+   Names are historical: --navy is the brand's dark surface (header, footer,
+   sidebar), --lemon its action colour, --gold a small secondary accent.
+
+   TurboXGlobal, "signal": near-black ink, warm off-white, signal orange.
+   Regvalvest, "private bank": bottle green, ivory paper, copper and brass. */
+:root,
+:root[data-brand="turboxglobal"] {
+  --navy: #15171a;
+  --navy-2: #1f2226;
+  --lemon: #ff5a1f;
+  --lemon-hover: #ff7340;
+  --gold: #f2b33d;
+  --ok: #1a7f55;
+  --err: #c8372d;
+  --bg: #fafaf7;
   --surf: #ffffff;
-  --soft: #f4f6fa;
-  --text: #0b1533;
-  --mut: #586179;
-  --line: #e1e5ee;
-  --okbg: #e3f4ec;
-  --errbg: #fbe8ea;
-  --warnbg: #fbf1dc;
-  --warntx: #7a5a0b;
-  --infobg: #e6eaf5;
-  --on-navy: #c9d1e6;
+  --soft: #f1f1ec;
+  --text: #15171a;
+  --mut: #5c6068;
+  --line: #e3e3dc;
+  --okbg: #e3f2ea;
+  --errbg: #fbe7e4;
+  --warnbg: #fcf1dc;
+  --warntx: #7a560b;
+  --infobg: #e9edf6;
+  --on-navy: #c9ccd2;
+  --ring: rgba(255, 90, 31, 0.4);
+  --chart-2: #2f6fed;
+  --btn-d-dark: #2c3036;
+  --dark-bg: #0f1113;
+  --dark-surf: #181a1e;
+  --dark-soft: #131518;
+  --dark-text: #f2f1ec;
+  --dark-mut: #a4a8b0;
+  --dark-line: #2b2e34;
+  --dark-infobg: #1c2130;
   --fd: var(--font-display), "Segoe UI", system-ui, sans-serif;
   --fb: var(--font-body), "Segoe UI", system-ui, sans-serif;
-  --shadow: 0 1px 2px rgba(11, 21, 51, 0.05), 0 6px 18px rgba(11, 21, 51, 0.05);
+  --shadow: 0 1px 2px rgba(15, 17, 19, 0.05), 0 6px 18px rgba(15, 17, 19, 0.05);
   color-scheme: light;
+}
+:root[data-brand="regvalvest"] {
+  --navy: #12302a;
+  --navy-2: #183c34;
+  --lemon: #cf7a45;
+  --lemon-hover: #da8d5d;
+  --gold: #c9a45c;
+  --ok: #2e7d5b;
+  --err: #b8432f;
+  --bg: #f7f4ec;
+  --surf: #fffdf8;
+  --soft: #efeadf;
+  --text: #15291f;
+  --mut: #5e6a62;
+  --line: #e1d9c9;
+  --okbg: #e4efe7;
+  --errbg: #f6e5df;
+  --warnbg: #f6ecd6;
+  --warntx: #6f5214;
+  --infobg: #e6eee9;
+  --on-navy: #c6d5cd;
+  --ring: rgba(207, 122, 69, 0.45);
+  --chart-2: #6f9c8a;
+  --btn-d-dark: #24443b;
+  --dark-bg: #0b1c18;
+  --dark-surf: #122822;
+  --dark-soft: #0e211c;
+  --dark-text: #f1ede3;
+  --dark-mut: #a9b6ae;
+  --dark-line: #26443b;
+  --dark-infobg: #17332b;
+  --shadow: 0 1px 2px rgba(18, 48, 42, 0.06), 0 6px 18px rgba(18, 48, 42, 0.06);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0a1128;
-    --surf: #111b3b;
-    --soft: #0d1632;
-    --text: #eef1f8;
-    --mut: #a6afc6;
-    --line: #25315c;
+    --bg: var(--dark-bg);
+    --surf: var(--dark-surf);
+    --soft: var(--dark-soft);
+    --text: var(--dark-text);
+    --mut: var(--dark-mut);
+    --line: var(--dark-line);
     --okbg: #10382b;
-    --errbg: #40202a;
+    --errbg: #40211f;
     --warnbg: #3b3014;
     --warntx: #f0cf85;
-    --infobg: #1b2650;
+    --infobg: var(--dark-infobg);
     --shadow: none;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0a1128;
-  --surf: #111b3b;
-  --soft: #0d1632;
-  --text: #eef1f8;
-  --mut: #a6afc6;
-  --line: #25315c;
+  --bg: var(--dark-bg);
+  --surf: var(--dark-surf);
+  --soft: var(--dark-soft);
+  --text: var(--dark-text);
+  --mut: var(--dark-mut);
+  --line: var(--dark-line);
   --okbg: #10382b;
-  --errbg: #40202a;
+  --errbg: #40211f;
   --warnbg: #3b3014;
   --warntx: #f0cf85;
-  --infobg: #1b2650;
+  --infobg: var(--dark-infobg);
   --shadow: none;
   color-scheme: dark;
-}
-
-/* ---------- Regvalvest palette ----------
-   turboxglobal.com keeps the navy and lime above. regvalvest.com (any other
-   host) is royal purple with gold as the accent. The root layout sets
-   data-brand from the domain. */
-:root[data-brand="regvalvest"] {
-  --navy: #24124a;
-  --navy-2: #2e1a5c;
-  --lemon: #e8b547;
-  --lemon-hover: #f2c766;
-  --gold: #f4d58d;
-  --ring: rgba(232, 181, 71, 0.5);
-  --chart-2: #9b7be0;
-  --btn-d-dark: #3a2470;
-  --text: #24124a;
-  --mut: #5f5873;
-  --line: #e6e1ee;
-  --soft: #f7f5fa;
-  --infobg: #ece6f7;
-  --on-navy: #d8cdea;
-}
-@media (prefers-color-scheme: dark) {
-  :root[data-brand="regvalvest"]:not([data-theme="light"]) {
-    --bg: #140a2b;
-    --surf: #1f1240;
-    --soft: #180d34;
-    --text: #f3eff9;
-    --mut: #b3a9c9;
-    --line: #372a63;
-    --infobg: #2a1c55;
-  }
-}
-:root[data-brand="regvalvest"][data-theme="dark"] {
-  --bg: #140a2b;
-  --surf: #1f1240;
-  --soft: #180d34;
-  --text: #f3eff9;
-  --mut: #b3a9c9;
-  --line: #372a63;
-  --infobg: #2a1c55;
 }
 
 /* ---------- base ---------- */
@@ -696,7 +701,7 @@ th button {
   border-radius: 8px;
   font-weight: 600;
   font-size: 15px;
-  color: #dce2f2;
+  color: var(--on-navy);
 }
 .nav-item > button:hover,
 .nav-item > a:hover {
@@ -711,7 +716,7 @@ th button {
   background: var(--surf);
   color: var(--text);
   border-bottom: 1px solid var(--line);
-  box-shadow: 0 24px 40px rgba(11, 21, 51, 0.18);
+  box-shadow: 0 24px 40px rgba(15, 17, 19, 0.18);
 }
 .mega-in {
   max-width: 1180px;
@@ -751,7 +756,7 @@ th button {
   color: var(--text);
   border: 1px solid var(--line);
   border-radius: 16px;
-  box-shadow: 0 24px 40px rgba(11, 21, 51, 0.18);
+  box-shadow: 0 24px 40px rgba(15, 17, 19, 0.18);
 }
 .drop a {
   display: block;
@@ -1943,7 +1948,7 @@ a.adm-user:hover b {
   font-size: 14px;
 }
 .adm-banner.info {
-  border-color: #5b7bd5;
+  border-color: var(--chart-2);
   background: var(--infobg);
 }
 .adm-banner.success {
@@ -2026,7 +2031,7 @@ a.adm-user:hover b {
 }
 .adm-weeks-plot .s,
 .adm-key.s {
-  background: #5b7bd5;
+  background: var(--chart-2);
 }
 .adm-weeks-plot .v,
 .adm-key.v {
