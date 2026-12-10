@@ -103,6 +103,7 @@ function HeroVisual() {
             height: 34,
             borderRadius: "50%",
             background: "var(--lemon)",
+            color: "var(--on-lemon)",
             display: "grid",
             placeItems: "center",
             fontWeight: 700,

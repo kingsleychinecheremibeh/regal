@@ -5,20 +5,23 @@
    Names are historical: --navy is the brand's dark surface (header, footer,
    sidebar), --lemon its action colour, --gold a small secondary accent.
 
-   TurboXGlobal: navy blue, warm off-white, signal orange.
-   Regvalvest: royal purple, ivory paper, copper and brass. */
+   Both sites are purple and navy blue, the other way round:
+   TurboXGlobal: navy surfaces, purple actions.
+   Regvalvest: purple surfaces, navy-blue actions.
+   --on-lemon is text on the action colour; --accent-dark is the highlight
+   for text and icons on the dark surfaces. */
 :root,
 :root[data-brand="turboxglobal"] {
   --navy: #0f2240;
   --navy-2: #173058;
-  --lemon: #ff5a1f;
-  --lemon-hover: #ff7340;
-  --gold: #f2b33d;
+  --lemon: #6b3fd4;
+  --lemon-hover: #7c53df;
+  --gold: #e9a83a;
   --ok: #1a7f55;
   --err: #c8372d;
-  --bg: #fafaf7;
+  --bg: #f7f8fb;
   --surf: #ffffff;
-  --soft: #f0f3f7;
+  --soft: #eff2f7;
   --text: #0f1b30;
   --mut: #566176;
   --line: #e0e4eb;
@@ -28,7 +31,7 @@
   --warntx: #7a560b;
   --infobg: #e7edf7;
   --on-navy: #c3cde0;
-  --ring: rgba(255, 90, 31, 0.4);
+  --ring: rgba(107, 63, 212, 0.35);
   --chart-2: #2f6fed;
   --btn-d-dark: #233a63;
   --dark-bg: #0a1629;
@@ -42,29 +45,31 @@
   --fb: var(--font-body), "Segoe UI", system-ui, sans-serif;
   --shadow: 0 1px 2px rgba(15, 34, 64, 0.06), 0 6px 18px rgba(15, 34, 64, 0.06);
   color-scheme: light;
+  --on-lemon: #ffffff;
+  --accent-dark: #b9a6f5;
 }
 :root[data-brand="regvalvest"] {
   --navy: #2a1645;
   --navy-2: #361d57;
-  --lemon: #cf7a45;
-  --lemon-hover: #da8d5d;
-  --gold: #c9a45c;
-  --ok: #2e7d5b;
-  --err: #b8432f;
-  --bg: #f7f4ec;
-  --surf: #fffdf8;
-  --soft: #efeadf;
-  --text: #241336;
-  --mut: #655a70;
-  --line: #e1d9c9;
-  --okbg: #e4efe7;
-  --errbg: #f6e5df;
-  --warnbg: #f6ecd6;
-  --warntx: #6f5214;
-  --infobg: #ede6f3;
+  --lemon: #234a9e;
+  --lemon-hover: #2c59b7;
+  --gold: #e0a53a;
+  --ok: #1a7f55;
+  --err: #c8372d;
+  --bg: #f8f7fb;
+  --surf: #ffffff;
+  --soft: #f1eef6;
+  --text: #221532;
+  --mut: #625a6e;
+  --line: #e4dfec;
+  --okbg: #e3f2ea;
+  --errbg: #fbe7e4;
+  --warnbg: #fcf1dc;
+  --warntx: #7a560b;
+  --infobg: #ece8f4;
   --on-navy: #d5cae3;
-  --ring: rgba(207, 122, 69, 0.45);
-  --chart-2: #9a83c9;
+  --ring: rgba(35, 74, 158, 0.35);
+  --chart-2: #8a63d2;
   --btn-d-dark: #3c2a55;
   --dark-bg: #160b24;
   --dark-surf: #21122f;
@@ -74,6 +79,8 @@
   --dark-line: #3a2850;
   --dark-infobg: #2b1a40;
   --shadow: 0 1px 2px rgba(42, 22, 69, 0.06), 0 6px 18px rgba(42, 22, 69, 0.06);
+  --on-lemon: #ffffff;
+  --accent-dark: #a9c1f4;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -185,7 +192,7 @@ code {
   clip: auto;
   z-index: 999;
   background: var(--lemon);
-  color: var(--navy);
+  color: var(--on-lemon);
   padding: 8px 14px;
   border-radius: 8px;
   font-weight: 600;
@@ -290,7 +297,7 @@ code {
 }
 .btn-p {
   background: var(--lemon);
-  color: var(--navy);
+  color: var(--on-lemon);
 }
 .btn-p:hover {
   background: var(--lemon-hover);
@@ -668,7 +675,7 @@ th button {
   color: #fff;
 }
 .logo b {
-  color: var(--lemon);
+  color: var(--accent-dark);
 }
 
 /* ---------- public site ---------- */
@@ -906,7 +913,7 @@ th button {
   width: 130px;
   height: 130px;
   border-radius: 50%;
-  border: 20px solid var(--lemon);
+  border: 20px solid var(--accent-dark);
 }
 section.s {
   padding: 84px 0;
@@ -953,7 +960,7 @@ section.dark {
   height: 46px;
   border-radius: 12px;
   background: var(--navy);
-  color: var(--lemon);
+  color: var(--accent-dark);
   display: grid;
   place-items: center;
   margin-bottom: 14px;
@@ -963,7 +970,7 @@ section.dark {
   height: 34px;
   border-radius: 50%;
   background: var(--lemon);
-  color: var(--navy);
+  color: var(--on-lemon);
   font: 700 16px var(--fd);
   display: grid;
   place-items: center;
@@ -1132,6 +1139,9 @@ section.dark {
   width: 100%;
   max-width: 440px;
 }
+.auth-box .logo b {
+  color: var(--lemon);
+}
 .auth-box .logo {
   color: var(--text);
   justify-content: center;
@@ -1190,7 +1200,7 @@ section.dark {
 }
 .side nav a[aria-current="page"] {
   background: var(--lemon);
-  color: var(--navy);
+  color: var(--on-lemon);
   font-weight: 700;
 }
 .shell.col .lb,
@@ -1453,7 +1463,7 @@ section.dark {
 }
 .step.cur > i {
   background: var(--lemon);
-  color: var(--navy);
+  color: var(--on-lemon);
 }
 .step.rev > i {
   background: var(--gold);
@@ -1518,7 +1528,7 @@ section.dark {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--lemon);
+  color: var(--accent-dark);
 }
 .adm-count {
   margin-left: auto;
@@ -1739,7 +1749,7 @@ a.adm-user:hover b {
   height: 58px;
   border-radius: 16px;
   background: var(--navy);
-  color: var(--lemon);
+  color: var(--accent-dark);
   font: 700 20px var(--fd);
 }
 .adm-chips {
@@ -1795,7 +1805,7 @@ a.adm-user:hover b {
 }
 .adm .seg button[aria-pressed="true"] {
   background: var(--lemon);
-  color: var(--navy);
+  color: var(--on-lemon);
 }
 .adm-steps {
   display: grid;
@@ -1841,7 +1851,7 @@ a.adm-user:hover b {
   padding: 1px 8px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.1);
-  color: var(--lemon);
+  color: var(--accent-dark);
   font-size: 11px;
   font-weight: 700;
   opacity: 1 !important;

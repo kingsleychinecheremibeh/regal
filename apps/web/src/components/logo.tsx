@@ -3,44 +3,34 @@
 import Link from "next/link";
 import { useBrand } from "./brand-context";
 
-/** Monogram per site: orange-and-navy "X" for TurboXGlobal, purple-and-copper "R" for Regvalvest. */
+/** Monogram per site: purple "X" for TurboXGlobal, navy-blue "R" for Regvalvest. */
 export function LogoMark({ size = 32 }: { size?: number }) {
   const { key } = useBrand();
   if (key === "turboxglobal")
     return (
       <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
-        <rect width="32" height="32" rx="8" fill="#FF5A1F" />
+        <rect width="32" height="32" rx="8" fill="#6B3FD4" />
         <path
           d="M9 9l14 14M23 9L9 23"
-          stroke="#0F2240"
+          stroke="#FFFFFF"
           strokeWidth="3.6"
           strokeLinecap="round"
         />
-        <circle cx="16" cy="16" r="2.6" fill="#FFFFFF" />
+        <circle cx="16" cy="16" r="2.6" fill="#0F2240" />
       </svg>
     );
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
-      <rect width="32" height="32" rx="8" fill="#2A1645" />
-      <rect
-        x="1"
-        y="1"
-        width="30"
-        height="30"
-        rx="7"
-        fill="none"
-        stroke="#C9A45C"
-        strokeOpacity=".55"
-      />
+      <rect width="32" height="32" rx="8" fill="#234A9E" />
       <path
         d="M11 24V8h6.5a4.75 4.75 0 0 1 0 9.5H11M16.5 17.5L22 24"
         fill="none"
-        stroke="#F7F4EC"
+        stroke="#FFFFFF"
         strokeWidth="3.2"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <circle cx="23.5" cy="9.5" r="2.2" fill="#CF7A45" />
+      <circle cx="23.5" cy="9.5" r="2.2" fill="#C9B6F5" />
     </svg>
   );
 }
