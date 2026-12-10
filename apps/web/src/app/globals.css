@@ -5,12 +5,12 @@
    Names are historical: --navy is the brand's dark surface (header, footer,
    sidebar), --lemon its action colour, --gold a small secondary accent.
 
-   TurboXGlobal, "signal": near-black ink, warm off-white, signal orange.
-   Regvalvest, "private bank": bottle green, ivory paper, copper and brass. */
+   TurboXGlobal: navy blue, warm off-white, signal orange.
+   Regvalvest: royal purple, ivory paper, copper and brass. */
 :root,
 :root[data-brand="turboxglobal"] {
-  --navy: #15171a;
-  --navy-2: #1f2226;
+  --navy: #0f2240;
+  --navy-2: #173058;
   --lemon: #ff5a1f;
   --lemon-hover: #ff7340;
   --gold: #f2b33d;
@@ -18,34 +18,34 @@
   --err: #c8372d;
   --bg: #fafaf7;
   --surf: #ffffff;
-  --soft: #f1f1ec;
-  --text: #15171a;
-  --mut: #5c6068;
-  --line: #e3e3dc;
+  --soft: #f0f3f7;
+  --text: #0f1b30;
+  --mut: #566176;
+  --line: #e0e4eb;
   --okbg: #e3f2ea;
   --errbg: #fbe7e4;
   --warnbg: #fcf1dc;
   --warntx: #7a560b;
-  --infobg: #e9edf6;
-  --on-navy: #c9ccd2;
+  --infobg: #e7edf7;
+  --on-navy: #c3cde0;
   --ring: rgba(255, 90, 31, 0.4);
   --chart-2: #2f6fed;
-  --btn-d-dark: #2c3036;
-  --dark-bg: #0f1113;
-  --dark-surf: #181a1e;
-  --dark-soft: #131518;
-  --dark-text: #f2f1ec;
-  --dark-mut: #a4a8b0;
-  --dark-line: #2b2e34;
-  --dark-infobg: #1c2130;
+  --btn-d-dark: #233a63;
+  --dark-bg: #0a1629;
+  --dark-surf: #10203b;
+  --dark-soft: #0c1a31;
+  --dark-text: #eef2f8;
+  --dark-mut: #a3aec2;
+  --dark-line: #22365b;
+  --dark-infobg: #162a4f;
   --fd: var(--font-display), "Segoe UI", system-ui, sans-serif;
   --fb: var(--font-body), "Segoe UI", system-ui, sans-serif;
-  --shadow: 0 1px 2px rgba(15, 17, 19, 0.05), 0 6px 18px rgba(15, 17, 19, 0.05);
+  --shadow: 0 1px 2px rgba(15, 34, 64, 0.06), 0 6px 18px rgba(15, 34, 64, 0.06);
   color-scheme: light;
 }
 :root[data-brand="regvalvest"] {
-  --navy: #12302a;
-  --navy-2: #183c34;
+  --navy: #2a1645;
+  --navy-2: #361d57;
   --lemon: #cf7a45;
   --lemon-hover: #da8d5d;
   --gold: #c9a45c;
@@ -54,26 +54,26 @@
   --bg: #f7f4ec;
   --surf: #fffdf8;
   --soft: #efeadf;
-  --text: #15291f;
-  --mut: #5e6a62;
+  --text: #241336;
+  --mut: #655a70;
   --line: #e1d9c9;
   --okbg: #e4efe7;
   --errbg: #f6e5df;
   --warnbg: #f6ecd6;
   --warntx: #6f5214;
-  --infobg: #e6eee9;
-  --on-navy: #c6d5cd;
+  --infobg: #ede6f3;
+  --on-navy: #d5cae3;
   --ring: rgba(207, 122, 69, 0.45);
-  --chart-2: #6f9c8a;
-  --btn-d-dark: #24443b;
-  --dark-bg: #0b1c18;
-  --dark-surf: #122822;
-  --dark-soft: #0e211c;
-  --dark-text: #f1ede3;
-  --dark-mut: #a9b6ae;
-  --dark-line: #26443b;
-  --dark-infobg: #17332b;
-  --shadow: 0 1px 2px rgba(18, 48, 42, 0.06), 0 6px 18px rgba(18, 48, 42, 0.06);
+  --chart-2: #9a83c9;
+  --btn-d-dark: #3c2a55;
+  --dark-bg: #160b24;
+  --dark-surf: #21122f;
+  --dark-soft: #1b0f29;
+  --dark-text: #f3eef6;
+  --dark-mut: #b4a9c2;
+  --dark-line: #3a2850;
+  --dark-infobg: #2b1a40;
+  --shadow: 0 1px 2px rgba(42, 22, 69, 0.06), 0 6px 18px rgba(42, 22, 69, 0.06);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {

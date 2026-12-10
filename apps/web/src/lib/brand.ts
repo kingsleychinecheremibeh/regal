@@ -16,7 +16,10 @@ export const BRANDS: Record<Brand["key"], Brand> = {
 
 export function brandForHost(host: string | null | undefined): Brand {
   const name = (host ?? "").toLowerCase().split(":")[0];
-  return name === "turboxglobal.com" || name.endsWith(".turboxglobal.com")
+  // turboxglobal.localhost lets both sites be previewed on one computer.
+  return name === "turboxglobal.com" ||
+    name.endsWith(".turboxglobal.com") ||
+    name === "turboxglobal.localhost"
     ? BRANDS.turboxglobal
     : BRANDS.regvalvest;
 }

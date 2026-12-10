@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useBrand } from "./brand-context";
 
-/** Monogram per site: orange "X" for TurboXGlobal, green-and-copper "R" for Regvalvest. */
+/** Monogram per site: orange-and-navy "X" for TurboXGlobal, purple-and-copper "R" for Regvalvest. */
 export function LogoMark({ size = 32 }: { size?: number }) {
   const { key } = useBrand();
   if (key === "turboxglobal")
@@ -12,7 +12,7 @@ export function LogoMark({ size = 32 }: { size?: number }) {
         <rect width="32" height="32" rx="8" fill="#FF5A1F" />
         <path
           d="M9 9l14 14M23 9L9 23"
-          stroke="#15171A"
+          stroke="#0F2240"
           strokeWidth="3.6"
           strokeLinecap="round"
         />
@@ -21,7 +21,7 @@ export function LogoMark({ size = 32 }: { size?: number }) {
     );
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
-      <rect width="32" height="32" rx="8" fill="#12302A" />
+      <rect width="32" height="32" rx="8" fill="#2A1645" />
       <rect
         x="1"
         y="1"
